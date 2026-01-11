@@ -1,0 +1,24 @@
+<%= form_with model: blog_post do |form| %>
+  <% if form.object.errors.any? %>
+      <div style="color: red;">
+    <% form.object.errors.full_messages.each do |message| %>
+
+    <p><%= message %></p>
+    <% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :body %>
+    <%= form.text_area :body %>
+  </div>
+
+  <%= form.button %>
+<% end %>
+
+<%= link_to "Back to posts", blog_posts_path %>
